@@ -1,6 +1,6 @@
 # Metadata Healthcheck
 
-Linux runtime **`v0.3.22`** includes Ubuntu 26.04 HAProxy `3.2.25-0ubuntu0.26.04.2` for [USN-8972-1](https://ubuntu.com/security/notices/USN-8972-1) and Ubuntu's Perl base fix for [CVE-2026-82560](https://ubuntu.com/security/CVE-2026-82560). The build bootstraps with the fixed APT packages from [USN-8996-1](https://ubuntu.com/security/notices/USN-8996-1). It also includes the CA package update from [USN-9001-1](https://ubuntu.com/security/notices/USN-9001-1) and includes the official Ubuntu glibc 2.43-2ubuntu2.7 replacement from [USN-9065-1](https://ubuntu.com/security/notices/USN-9065-1).
+Linux runtime **`v0.3.23`** includes Ubuntu 26.04 HAProxy `3.2.25-0ubuntu0.26.04.2` for [USN-8972-1](https://ubuntu.com/security/notices/USN-8972-1) and Ubuntu's Perl base fix for [CVE-2026-82560](https://ubuntu.com/security/CVE-2026-82560). The build bootstraps with the fixed APT packages from [USN-8996-1](https://ubuntu.com/security/notices/USN-8996-1). It also includes the CA package update from [USN-9001-1](https://ubuntu.com/security/notices/USN-9001-1) and includes the official Ubuntu glibc 2.43-2ubuntu2.7 replacement from [USN-9065-1](https://ubuntu.com/security/notices/USN-9065-1).
 
 The final image installs Canonical's Ubuntu 26.04 package `libbrotli1 1.2.0-3ubuntu0.1` from the signed `20261107T200000Z` security snapshot for [USN-8956-1](https://ubuntu.com/security/notices/USN-8956-1).
 
@@ -39,7 +39,7 @@ docker run --rm \
   -e PLATFORM_URL=https://control.example \
   -e PLATFORM_ACCESS_KEY=replace-me \
   -e PLATFORM_SECRET_KEY=replace-me \
-  ghcr.io/pasturestack/metadata-healthcheck:v0.3.22 \
+  ghcr.io/pasturestack/metadata-healthcheck:v0.3.23 \
   --metadata-url http://169.254.169.250/2015-12-19
 ```
 
@@ -51,7 +51,7 @@ Use scoped runtime credentials and route the link-local metadata address only in
 make test
 make validate
 make build
-IMAGE=ghcr.io/pasturestack/metadata-healthcheck:v0.3.22 make integration
+IMAGE=ghcr.io/pasturestack/metadata-healthcheck:v0.3.23 make integration
 ```
 
 The integration target verifies the HAProxy process and Unix socket, metadata long polling, authenticated service-event reporting, and the container argument contract on an isolated Docker network.
@@ -65,3 +65,7 @@ Do not use production credentials for development. See [SECURITY.md](SECURITY.md
 This project is distributed under the Apache License 2.0. See [LICENSE](LICENSE), [ORIGIN.md](ORIGIN.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Security micro-updates are constrained by `security/ubuntu-security-packages.lock` to the signed Ubuntu 26.04 snapshot of 2026-10-23; the general package snapshot remains unchanged. Builds record the resulting package versions in `/usr/share/pasturestack/ubuntu-security-packages.tsv`. Existing runtime and firewall contracts are unchanged.
+
+The runtime consumes Ubuntu 26.04 signed Kerberos security packages
+`1.22.1-2ubuntu4.3` (USN-9202-1). Only installed packages are upgraded;
+service arguments, network ownership and persistent data contracts are unchanged.
